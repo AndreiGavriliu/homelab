@@ -1,0 +1,45 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: fints-console-importer-account-02
+  namespace: firefly-iii
+spec:
+  schedule: "0 8,12,16,20 * * *"
+  timeZone: "Europe/Berlin"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      # do not retry: repeated failed logins can get the bank account locked
+      backoffLimit: 0
+      template:
+        spec:
+          containers:
+            - name: fints-console-importer-account-02
+              image: gared/firefly-iii-fints-console-importer:main
+              imagePullPolicy: Always
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 50Mi
+                limits:
+                  # cpu: 100m
+                  memory: 200Mi
+              env:
+                - name: TZ
+                  value: "Europe/Berlin"
+              workingDir: /app
+              command:
+                - bin/console
+                - import-transactions
+                - --config
+                - data/config/andrei-gavriliu.json
+              volumeMounts:
+                - name: fints-console-importer
+                  mountPath: /app/data
+          volumes:
+            - name: fints-console-importer
+              persistentVolumeClaim:
+                claimName: fints-console-importer
+          restartPolicy: Never

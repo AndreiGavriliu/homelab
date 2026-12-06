@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fints-console-importer
+  namespace: firefly-iii
+  labels:
+    k8s-app: fints-console-importer
+spec:
+  replicas: 1
+  revisionHistoryLimit: 0
+  selector:
+    matchLabels:
+      k8s-app: fints-console-importer
+  template:
+    metadata:
+      labels:
+        k8s-app: fints-console-importer
+    spec:
+      containers:
+        - image: gared/firefly-iii-fints-console-importer:main
+          name: fints-console-importer
+          resources:
+            requests:
+              cpu: 50m
+              memory: 50Mi
+            limits:
+              # cpu: 100m
+              memory: 200Mi
+          env:
+            - name: TZ
+              value: "Europe/Berlin"
+          # temporary: keep the container alive so `bin/console config:generate`
+          # can be run interactively via `kubectl exec -it`
+          command:
+            - sleep
+            - infinity
+          workingDir: /app
+          imagePullPolicy: Always
+          volumeMounts:
+            - name: fints-console-importer
+              mountPath: /app/data
+      volumes:
+        - name: fints-console-importer
+          persistentVolumeClaim:
+            claimName: fints-console-importer
