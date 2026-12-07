@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: fints-console-importer-account-02
+  name: fints-console-importer-account-01
   namespace: firefly-iii
 spec:
   schedule: "0 8,12,16,20 * * *"
@@ -16,7 +16,7 @@ spec:
       template:
         spec:
           containers:
-            - name: fints-console-importer-account-02
+            - name: fints-console-importer-account-01
               image: gared/firefly-iii-fints-console-importer:main
               imagePullPolicy: Always
               resources:
@@ -34,7 +34,7 @@ spec:
                 - bin/console
                 - import-transactions
                 - --config
-                - data/config/andrei-gavriliu.json
+                - data/config/account-01.json
               volumeMounts:
                 - name: fints-console-importer
                   mountPath: /app/data
