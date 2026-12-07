@@ -4,7 +4,7 @@ metadata:
   name: fints-console-importer-account-02
   namespace: firefly-iii
 spec:
-  schedule: "0 8,12,16,20 * * *"
+  schedule: "5 8,12,16,20 * * *"
   timeZone: "Europe/Berlin"
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 1
