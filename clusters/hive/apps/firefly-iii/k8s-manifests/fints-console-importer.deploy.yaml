@@ -17,7 +17,7 @@ spec:
         k8s-app: fints-console-importer
     spec:
       containers:
-        - image: gared/firefly-iii-fints-console-importer:main
+        - image: gared/firefly-iii-fints-console-importer:v2.2.0
           name: fints-console-importer
           resources:
             requests:
