@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: meilisearch
-          image: getmeili/meilisearch:v1.60.1
+          image: getmeili/meilisearch:v1.60.2
           command:
             - tini
             - -- 
