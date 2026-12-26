@@ -36,7 +36,7 @@ spec:
               memory: 500Mi
             limits:
               # cpu: 100m
-              memory: 500Mi
+              memory: 1000Mi
           volumeMounts:
             - name: addon-vscode
               mountPath: /config
