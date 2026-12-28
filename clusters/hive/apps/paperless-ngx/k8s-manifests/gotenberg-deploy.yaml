@@ -22,7 +22,7 @@ spec:
         runAsUser: 1000
         runAsGroup: 1000
       containers:
-        - image: gotenberg/gotenberg:9.14
+        - image: gotenberg/gotenberg:9.17
           imagePullPolicy: Always
           name: gotenberg
           command:
